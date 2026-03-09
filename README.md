@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Design Space — Open-Source Canvas Editor
 
-## Getting Started
+A free, open-source design editor built with **Next.js**, **React-Konva**, and **Tailwind CSS**. No login required. All your designs are saved locally in your browser.
 
-First, run the development server:
+## ✨ Features
+
+- 🎨 **Drag-and-drop canvas** powered by Konva.js
+- 📐 **Multiple canvas presets** — Instagram, YouTube, Facebook, Twitter, LinkedIn, Presentation, or custom size
+- 🔤 **Text elements** with font family, size, style, alignment, and color controls
+- 🟦 **Shapes** — Rectangles, Circles, Lines with fill, stroke, and shadow
+- 🖼️ **Images** — Upload from your device or add via URL
+- 💾 **Local persistence** — Designs are saved in `localStorage`, no account needed
+- 📤 **Export to PNG** at 2× resolution
+- ↩️ **Undo / Redo** — Full history support
+- 🔲 **Snap guides** and alignment helpers
+- ⌨️ **Keyboard shortcuts** — Cmd+Z, Cmd+D, Cmd+C/V, Delete, Arrow nudge, etc.
+- 📏 **Layer management** — Bring forward / send backward
+- 🔍 **Zoom** — Ctrl+scroll, fit to view, manual zoom controls
+
+## 🚀 Getting Started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — it redirects to `/design`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  design/
+    page.tsx          # Page 1: Design Space creator (presets + saved designs)
+    layout.tsx        # Provides DesignSpaceContext to all /design routes
+    [id]/
+      page.tsx        # Page 2: Full canvas editor
+contexts/
+  DesignSpaceContext.tsx  # localStorage-based state management (no auth/Supabase)
+components/
+  editor/
+    TopBar.tsx        # Name editing, Save, Export PNG, Undo/Redo
+    LeftPanel.tsx     # Add elements, upload images, canvas settings
+    CanvasStage.tsx   # Konva canvas with all element types
+    RightPanel.tsx    # Element property editor (position, style, color, shadow)
+```
 
-## Learn More
+## ⌨️ Keyboard Shortcuts
 
-To learn more about Next.js, take a look at the following resources:
+| Action | Shortcut |
+|--------|----------|
+| Undo | `Cmd/Ctrl + Z` |
+| Redo | `Cmd/Ctrl + Shift + Z` |
+| Copy | `Cmd/Ctrl + C` |
+| Paste | `Cmd/Ctrl + V` |
+| Duplicate | `Cmd/Ctrl + D` |
+| Delete | `Delete / Backspace` |
+| Bring Forward | `Cmd/Ctrl + ]` |
+| Send Backward | `Cmd/Ctrl + [` |
+| Zoom In | `Cmd/Ctrl + =` |
+| Zoom Out | `Cmd/Ctrl + -` |
+| Fit to View | `Cmd/Ctrl + 0` |
+| Nudge | `Arrow Keys` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js 15](https://nextjs.org/)
+- [React-Konva](https://konvajs.org/docs/react/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [Lucide React](https://lucide.dev/)
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — free to use, fork, and build on.
